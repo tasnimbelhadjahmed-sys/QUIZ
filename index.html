@@ -1,127 +1,329 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StickersHkaya | Stickers, Posters, Photos & Journal Anniversaire</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شوفلي حل | التحدّي الكبير</title>
+<style>
+:root{
+  --red:#a51620;--red2:#741018;--gold:#d49a24;--cream:#fff3d9;
+  --ink:#211510;--green:#176336;--shadow:0 18px 50px #29150c55;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-family:Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 15%,#f7d88b66 0 8%,transparent 32%),
+    radial-gradient(ellipse at 88% 80%,#9e282b55 0 10%,transparent 35%),
+    linear-gradient(145deg,#5b211f,#9c4c2d 48%,#3b2923);
+  background-attachment:fixed;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.19;
+  background-image:repeating-linear-gradient(45deg,transparent 0 28px,#f6d99b 29px 30px,transparent 31px 58px);
+}
+.wrap{width:min(900px,94%);margin:28px auto;position:relative}
+header,.panel{
+  background:linear-gradient(145deg,#fff9e9,#f3dfb8);
+  border:3px solid #d7a94d;border-radius:24px;box-shadow:var(--shadow);
+}
+header{text-align:center;padding:30px 18px;margin-bottom:18px;position:relative;overflow:hidden}
+header:before,header:after{
+  content:"";position:absolute;width:150px;height:150px;border:12px double #bd812c30;
+  border-radius:50%;top:-85px
+}
+header:before{right:-55px}header:after{left:-55px}
+.flag{
+  display:inline-block;background:var(--red);color:white;padding:7px 17px;
+  border-radius:30px;font-weight:bold;box-shadow:0 4px 0 #761c20
+}
+h1{font-size:clamp(32px,6vw,50px);color:var(--red);margin:15px 0 5px;text-shadow:1px 2px #e7b64f}
+.sub{color:#56351d;margin:0;font-weight:bold}
+.panel{padding:22px;margin-bottom:18px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{
+  background:#f0d69c;color:#4a2b0b;border:1px solid #d7ae5a;
+  border-radius:30px;padding:7px 12px;font-weight:bold;font-size:14px
+}
+.track{height:10px;background:#e5cfa5;border-radius:20px;overflow:hidden;margin:17px 0}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .3s}
+.question{font-size:clamp(21px,4vw,29px);line-height:1.7;margin:8px 0 18px;color:#3c1714}
+.photo{
+  display:none;width:100%;max-height:280px;object-fit:cover;border-radius:17px;
+  margin:0 0 16px;border:3px solid #d9ad55;box-shadow:0 8px 20px #5d351c30
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{background:#fffaf0;border:2px solid #d9bd83;text-align:right;color:var(--ink);min-height:60px}
+.answer:hover:not(:disabled){background:#ffedc7;border-color:#bd812c}
+.answer.correct{background:#e3f3e5;border-color:var(--green);color:#176334}
+.answer.wrong{background:#ffebeb;border-color:var(--red);color:#a52323}
+button{
+  border:0;border-radius:13px;padding:13px 18px;font-weight:bold;font-size:16px;
+  cursor:pointer;transition:.2s
+}
+button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(.97)}
+.primary{background:var(--red);color:white;box-shadow:0 4px 0 var(--red2)}
+.secondary{background:#e7c77e;color:#573919}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+input,select{color:#211510!important;font-weight:700}
+input::placeholder{color:#715b48!important;opacity:1}
+input:focus,select:focus{outline:3px solid #d49a24;outline-offset:2px}
+label{color:#321b12}
+.feedback{
+  margin-top:15px;padding:13px;border-radius:13px;background:#f5e5c4;
+  line-height:1.8;display:none;border-right:5px solid var(--gold)
+}
+.actions{
+  display:flex;gap:10px;justify-content:space-between;align-items:center;
+  margin-top:18px;flex-wrap:wrap
+}
+.result{text-align:center;display:none}
+.score{font-size:54px;color:var(--red);font-weight:bold;margin:12px}
+.small{font-size:13px;color:#51351e;line-height:1.9;font-weight:600}
+@media(max-width:620px){
+  .answers{grid-template-columns:1fr}
+  .panel{padding:16px}
+  .wrap{margin:14px auto}
+}
+</style>
 </head>
 <body>
+<div class="wrap">
+  <header>
+    <div class="flag">🇹🇳 التحدّي التونسي</div>
+    <h1>شوفلي حل!</h1>
+    <p class="sub">يا ترى قداش تعرف سليمان والسبوعي والعائلة؟</p>
+  </header>
 
-    <header class="navbar">
-        <div class="logo">✨ Stickers<span>Hkaya</span></div>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#accueil">Accueil</a></li>
-                <li><a href="#boutique">Catalogue</a></li>
-                <li><a href="#custom">Sur-Mesure</a></li>
-                <li><a href="#reseaux">Suivez-nous</a></li>
-            </ul>
-        </nav>
-        <button class="cart-btn" id="open-cart">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span id="cart-count">0</span>
-        </button>
-    </header>
-
-    <section id="accueil" class="hero">
-        <div class="hero-content">
-            <span class="badge">🎀 Stickers • Posters A4/A5/A6 • Photos • Journal Anniversaire</span>
-            <h1>Kol sticker 3andou <span class="highlight">7kaya</span> w vibe khassa !</h1>
-            <p>Stickers Tounsi, Bac & 9raya, Cats, Moon, Coréen, Tom & Jerry, posters A4/A5/A6, tirage photos w journal anniversaire personnalisé.</p>
-            <div class="hero-buttons">
-                <a href="#boutiquss="btn-secondary">Commande Sur-Mesure 🎨</a>
-            </div>
-        </div>
-
-        <div class="hero-stickers">
-            <div class="sticker-badge s1">🐱 Stickers Cute</div>
-            <div class="sticker-badge s2">🖼️ Posters A4/A5/A6</div>
-            <div class="sticker-badge s3">📸 Photos Carré/A5/A4</div>
-            <div class="sticker-badge s4">🎂 Journal 5.000 DT</div>
-            <div class="sticker-badge s5">🇹🇳 Tounsi & Bac</div>
-            <div class="sticker-badge s6">🌙 Moon & Coréen</div>
-        </div>
-    </section>e" class="btn-primary">Chouf el Catalogue ✨</a>
-                <a href="#custom" cla
-
-    <section id="boutique" class="shop-section">
-        <div class="section-title">
-            <h2>Nos Créations <span>StickersHkaya</span></h2>
-            <p>Khtar el catégorie w el format eli ya3jbek w zid lel panier mte3ek</p>
-        </div>
-
-        <div class="categories">
-            <button class="cat-btn active" data-cat="all">✨ Tout</button>
-            <button class="cat-btn" data-cat="stickers">🎀 Stickers</button>
-            <button class="cat-btn" data-cat="posters">🖼️ Posters</button>
-            <button class="cat-btn" data-cat="photos">📸 Photos</button>
-            <button class="cat-btn" data-cat="journal">🎂 Journal Anniversaire</button>
-        </div>
-
-        <div class="stickers-grid" id="stickers-grid"></div>
-    </section>
-
-    <section id="custom" class="custom-section">
-        <div class="custom-card">
-            <div class="custom-text">
-                <span class="badge-white">💡 Sur-Mesure</span>
-                <h2>T7eb journal anniversaire walla poster b-tsawrek ?</h2>
-                <p>Ab3athli tsawrek, dates, messages walla idée sticker/poster, w na3melhelek b-design mzyen 3la 9yas el cadeau walla el vibe mte3ek !</p>
-                <a href="#reseaux" class="btn-white">Ab3athli en DM 📲</a>
-            </div>
-            <div class="custom-art">
-                <div class="die-cut-preview">
-                    <span>🎂</span>
-                    <p>Journal 5 DT</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer id="reseaux" class="footer">
-        <h2>Rejoins la famille <span>StickersHkaya</span> 🌸</h2>
-        <p>Taba3na 3la Instagram, TikTok w Facebook bech tchouf les nouveautés w t3addi commande :</p>
-        
-        <div class="social-links">
-            <a href="https://www.instagram.com/__stickers__hkaya_?evlk=MXJldmkzaTQyMHVmOA==" target="_blank" rel="noopener noreferrer" class="social-pill insta">
-                <i class="fa-brands fa-instagram"></i>
-                <span>@__stickers__hkaya_</span>
-            </a>
-            <a href="https://www.tiktok.com/@__stickers__hkaya_?_r=1&_t=ZS-9CC0bZa11CH" target="_blank" rel="noopener noreferrer" class="social-pill tiktok">
-                <i class="fa-brands fa-tiktok"></i>
-                <span>@__stickers__hkaya_</span>
-            </a>
-            <a href="https://www.facebook.com/share/1KzT4mY4oF/" target="_blank" rel="noopener noreferrer" class="social-pill fcb">
-                <i class="fa-brands fa-facebook-f"></i>
-                <span>StickersHkaya</span>
-            </a>
-        </div>
-
-        <p class="copy">© 2026 StickersHkaya • Stickers, Posters, Photos & Journal Anniversaire 🇹🇳</p>
-    </footer>
-
-    <div class="cart-modal" id="cart-modal">
-        <div class="cart-box">
-            <div class="cart-header">
-                <h3>🛍️ Ma Sélection StickersHkaya</h3>
-                <button id="close-cart"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="cart-items" id="cart-items">
-                <p class="empty-msg">El panier mte3ek feragh tawa... Khtar des produits cute ! ✨</p>
-            </div>
-            <div class="cart-footer">
-                <div class="total-row">
-                    <span>Total estimé :</span>
-                    <strong id="cart-total">0.000 DT</strong>
-                </div>
-                <button class="btn-order" id="copy-order">Copier ma commande (bech tab3athha DM) 📋</button>
-            </div>
-        </div>
+  <section class="panel" id="startPanel">
+    <div style="text-align:center">
+      <div style="font-size:42px">🎬</div>
+      <h2 style="color:#a72c2c;margin:8px 0">مرحبا بيك في كويز شوفلي حل!</h2>
+      <p class="small">قبل ما تبدأ، عرّفنا بروحك واختار مستوى التحدّي.</p>
     </div>
+    <div style="display:grid;gap:14px;max-width:520px;margin:22px auto 4px">
+      <label for="playerName" style="font-weight:bold">👤 اكتب اسمك</label>
+      <input id="playerName" type="text" maxlength="24" placeholder="اسمك هنا..." autocomplete="off"
+        style="width:100%;padding:14px;border:2px solid #d9bd83;border-radius:13px;background:#fffaf0;font:inherit">
+      <label for="questionLevel" style="font-weight:bold">🎯 اختار مستوى الصعوبة</label>
+      <select id="questionLevel" style="width:100%;padding:14px;border:2px solid #b88b3e;border-radius:13px;background:#fffaf0;font:inherit;color:#211510">
+        <option value="easy">ساهل</option>
+        <option value="medium" selected>متوسّط</option>
+        <option value="hard">صعيب</option>
+      </select>
+      <button class="primary" id="beginQuizBtn" type="button">يلا نبدأو! 🚀</button>
+      <p class="small" style="text-align:center;margin:0">عدد الأسئلة يتبدّل حسب مستوى الصعوبة، والترتيب عشوائي.</p>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <section class="panel" id="quizPanel" style="display:none">
+    <div class="topline">
+      <strong>🎬 كويز شوفلي حل</strong>
+      <span class="pill" id="counter">السؤال 1 / 8</span>
+      <span class="pill" id="scoreLabel">النقاط: 0</span>
+    </div>
+    <div class="track"><div class="fill" id="progress"></div></div>
+    <img id="questionPhoto" class="photo" alt="صورة الشخصية">
+    <h2 class="question" id="questionText"></h2>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions">
+      <span class="small" id="status">اختار إجابة واحدة.</span>
+      <button class="primary" id="nextBtn" disabled>السؤال التالي ←</button>
+    </div>
+  </section>
+
+  <section class="panel result" id="resultPanel">
+    <div style="font-size:48px">🏆</div>
+    <h2 id="resultHeading">وفّيت الكويز!</h2>
+    <div class="score" id="finalScore">0 / 8</div>
+    <p id="resultText"></p>
+    <button class="primary" id="restartBtn">عاود من الأول</button>
+  </section>
+</div>
+
+<!-- حطّ ملفات الصوت داخل مجلد audio بجانب index.html -->
+<audio id="introAudio" src="audio/generique.mp3" loop preload="auto"></audio>
+<audio id="wrongAudio" src="audio/wrong-answer.m4a" preload="auto"></audio>
+
+<script>
+const questions = [
+  {q:"شنوّة اسم الممثّل اللي قام بدور السبوعي؟",a:["كمال التواتي","سفيان الشعري","توفيق البحري","لطفي العبدلي"],correct:1,why:"سفيان الشعري هو الممثّل اللي قام بدور السبوعي.",image:"images/sbou3i.jpg"},
+  {q:"شنوّة اسم الشخصية اللي قام بدورها كمال التواتي؟",a:["السبوعي","الباجي","سليمان الأبيض","فوشيكة"],correct:2,why:"كمال التواتي قام بدور سليمان الأبيض.",image:"images/slimane.jpg"},
+  {q:"شنوّة اسم أمّ سليمان والسبوعي؟",a:["زينب","جنّات","فضيلة","عزّة"],correct:2,why:"فضيلة هي أمّ سليمان والسبوعي.",image:"images/fadhila.jpg"},
+  {q:"شنوّة اسم زوجة سليمان؟",a:["زينب","عزّة","جنّات","فضيلة"],correct:0,why:"جميلة الشيحي قامت بدور زينب.",image:"images/zeineb.jpg"},
+  {q:"شنوّة اسم الشخصية اللي لعبها توفيق البحري؟",a:["فوشيكة","الباجي ماتريكس","سليمان","السبوعي"],correct:1,why:"توفيق البحري قام بدور الباجي المعروف بماتريكس.",image:"images/beji.jpg"},
+  {q:"شنوّة اسم الممثلة اللي قامت بدور جنّات؟",a:["أمل البكوش","جميلة الشيحي","منى نور الدين","كوثر بالحاج"],correct:0,why:"أمل البكوش قامت بدور جنّات.",image:"images/jannet.jpg"},
+  {q:"شنوّة اسم الشخصية اللي قامت بدورها كوثر بالحاج؟",a:["فضيلة","عزّة","زينب","جنّات"],correct:1,why:"كوثر بالحاج قامت بدور عزّة.",image:"images/azza.jpg"},
+  {q:"شنوّة اسم الممثلة اللي قامت بدور فضيلة؟",a:["جميلة الشيحي","منى نور الدين","أمل البكوش","كوثر بالحاج"],correct:1,why:"منى نور الدين قامت بدور فضيلة.",image:"images/fadhila.jpg"}
+];
+
+const $ = id => document.getElementById(id);
+const intro = $("introAudio");
+const wrongAudio = $("wrongAudio");
+
+let index = 0;
+let score = 0;
+let answered = false;
+let playerName = "ضيف";
+let selectedQuestions = [];
+
+function shuffleArray(array){
+  const copy = [...array];
+  for(let i = copy.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function showQuestion(){
+  answered = false;
+  const q = selectedQuestions[index];
+
+  $("counter").textContent = `السؤال ${index + 1} / ${selectedQuestions.length}`;
+  $("scoreLabel").textContent = `النقاط: ${score}`;
+  $("progress").style.width = `${(index / selectedQuestions.length) * 100}%`;
+  $("questionText").textContent = q.q;
+  $("feedback").style.display = "none";
+  $("nextBtn").disabled = true;
+  $("nextBtn").textContent = index === selectedQuestions.length - 1 ? "شوف النتيجة" : "السؤال التالي ←";
+  $("status").textContent = "اختار إجابة واحدة.";
+
+  const photo = $("questionPhoto");
+  photo.style.display = "none";
+  photo.onerror = () => { photo.style.display = "none"; };
+  photo.onload = () => { photo.style.display = "block"; };
+  photo.src = q.image;
+
+  const box = $("answers");
+  box.innerHTML = "";
+
+  q.a.forEach((answer, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "answer";
+    button.textContent = String.fromCharCode(65 + i) + " ـ " + answer;
+    button.addEventListener("click", () => chooseAnswer(i));
+    box.appendChild(button);
+  });
+}
+
+function playWrongSound(){
+  // نوقّف الجينيريك وقت صوت الإجابة الغالطة، وبعد نرجّعوه.
+  const resumeIntro = !intro.paused;
+  intro.pause();
+  wrongAudio.pause();
+  wrongAudio.currentTime = 0;
+  wrongAudio.onended = () => {
+    if(resumeIntro) intro.play().catch(() => {});
+  };
+  wrongAudio.play().catch(() => {
+    if(resumeIntro) intro.play().catch(() => {});
+    $("status").textContent = "تثبّت من ملف الصوت audio/wrong-answer.m4a";
+  });
+}
+
+function chooseAnswer(choice){
+  if(answered) return;
+  answered = true;
+
+  const q = selectedQuestions[index];
+  [...$("answers").children].forEach((button, i) => {
+    button.disabled = true;
+    if(i === q.correct) button.classList.add("correct");
+    if(i === choice && choice !== q.correct) button.classList.add("wrong");
+  });
+
+  if(choice === q.correct){
+    score++;
+    $("feedback").textContent = "يعطيك الصحة! إجابة صحيحة 🎉 " + q.why;
+  }else{
+    $("feedback").textContent = "يا حسرة! إجابة غالطة 😅 " + q.why;
+    playWrongSound();
+  }
+
+  $("feedback").style.display = "block";
+  $("scoreLabel").textContent = `النقاط: ${score}`;
+  $("status").textContent = choice === q.correct ? "صحيح!" : "موش صحيح!";
+  $("nextBtn").disabled = false;
+}
+
+function finishQuiz(){
+  $("quizPanel").style.display = "none";
+  $("resultPanel").style.display = "block";
+  $("progress").style.width = "100%";
+  $("finalScore").textContent = `${score} / ${selectedQuestions.length}`;
+  $("resultHeading").textContent = `يعطيك الصحة يا ${playerName}!`;
+
+  const percentage = score / selectedQuestions.length;
+  if(percentage === 1){
+    $("resultText").textContent = "يا سلام! إنت موسوعة شوفلي حل! 🏆";
+  }else if(percentage >= 0.6){
+    $("resultText").textContent = "باهي برشة! تعرف المسلسل مليح 👏";
+  }else{
+    $("resultText").textContent = "عاود تفرّج في شوفلي حل وارجع جرّب 😄";
+  }
+
+  $("resultPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function beginQuiz(){
+  const enteredName = $("playerName").value.trim();
+  playerName = enteredName || "ضيف";
+
+  const level = $("questionLevel").value;
+  const requestedCount = level === "easy" ? 5 : level === "medium" ? 6 : 8;
+
+  selectedQuestions = shuffleArray(questions).slice(0, requestedCount);
+  index = 0;
+  score = 0;
+
+  $("startPanel").style.display = "none";
+  $("resultPanel").style.display = "none";
+  $("quizPanel").style.display = "block";
+
+  // نحدّث الترحيب بدل ما نضيف عنصر جديد كل مرة.
+  let welcome = $("playerWelcome");
+  if(!welcome){
+    welcome = document.createElement("p");
+    welcome.id = "playerWelcome";
+    welcome.style.cssText = "color:#8d5422;font-weight:bold;margin:0 0 8px";
+    $("questionText").before(welcome);
+  }
+  welcome.textContent = `بالتوفيق يا ${playerName}! 🇹🇳`;
+
+  // يبدأ الصوت بعد ضغطة المستخدم، لأن المتصفحات تمنع التشغيل التلقائي.
+  intro.play().catch(() => {
+    $("status").textContent = "إذا ما خدمش الجنيريك، تثبّت من audio/generique.mp3";
+  });
+
+  showQuestion();
+  $("quizPanel").scrollIntoView({behavior:"smooth"});
+}
+
+$("nextBtn").addEventListener("click", () => {
+  if(index < selectedQuestions.length - 1){
+    index++;
+    showQuestion();
+  }else{
+    finishQuiz();
+  }
+});
+
+$("restartBtn").addEventListener("click", () => {
+  clearTimeout(laughTimer);
+  laugh.pause();
+  laugh.currentTime = 0;
+  index = 0;
+  score = 0;
+  $("resultPanel").style.display = "none";
+  $("quizPanel").style.display = "none";
+  $("startPanel").style.display = "block";
+  $("startPanel").scrollIntoView({behavior:"smooth"});
+});
+
+$("beginQuizBtn").addEventListener("click", beginQuiz);
+</script>
 </body>
 </html>
